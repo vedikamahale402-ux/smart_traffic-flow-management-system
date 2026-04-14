@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nashik STFMS - Admin Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        if (sessionStorage.getItem('adminAuth') !== 'true') window.location.href = 'login.html?role=admin';
+        function unauth() {
+            sessionStorage.removeItem('adminAuth');
+            sessionStorage.removeItem('currentUserName');
+            window.location.href='index.html'; 
+        }
+    </script>
+</head>
+<body class="dark-theme">
+    <div class="dashboard-layout fade-in">
+        <header class="topbar bento-glass">
+            <div style="display: flex; align-items: center; gap: 12px;">
+                <i data-lucide="server" style="color: var(--accent-blue); width: 28px; height: 28px;"></i>
+                <h2 style="color: #fff; font-size: 1.5rem; letter-spacing: -0.5px;">System Admin Control</h2>
+            </div>
+            <div class="topbar-info">
+                <span id="user-display" style="color: var(--accent-blue); font-weight: 600; background: rgba(59, 130, 246, 0.1); padding: 6px 12px; border-radius: 8px; border: 1px solid rgba(59, 130, 246, 0.2);">
+                    <script>document.write(sessionStorage.getItem('currentUserName') || 'ADMIN')</script>
+                </span>
+                <span style="display: flex; align-items: center;"><span class="status-indicator status-green"></span> System Online</span>
+                <button onclick="unauth()" class="btn btn-outline" style="border-color: var(--accent-red); color: var(--accent-red); padding: 8px 16px;">
+                    <i data-lucide="log-out" style="width: 16px; height: 16px;"></i> Sign Out
+                </button>
+            </div>
+        </header>
+        
+        <main class="bento-grid">
+            <div class="bento-item bento-glass" style="grid-column: span 6; grid-row: span 1;">
+                <div class="bento-header">
+                    <span style="display: flex; align-items: center; gap: 8px;"><i data-lucide="user-check" style="color: var(--accent-blue);"></i> Pending Approvals</span>
+                </div>
+                <div style="flex: 1; overflow-y: auto;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px; border-bottom: 1px solid var(--border-subtle); background: rgba(0,0,0,0.2); border-radius: 12px;">
+                        <div>
+                            <strong style="color: #fff;">Officer Shinde</strong><br>
+                            <small style="color: var(--text-secondary);">ID: 4120 • Requested: Police Access</small>
+                        </div>
+                        <div style="display: flex; gap: 8px;">
+                            <button class="btn btn-success" style="padding: 6px 12px;" onclick="this.parentElement.parentElement.innerHTML='<span style=\'color:var(--accent-green)\'>Approved!</span>';"><i data-lucide="check" style="width: 16px; height: 16px;"></i></button>
+                            <button class="btn btn-danger" style="padding: 6px 12px;"><i data-lucide="x" style="width: 16px; height: 16px;"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bento-item bento-glass" style="grid-column: span 6; grid-row: span 1;">
+                <div class="bento-header">
+                    <span style="display: flex; align-items: center; gap: 8px;"><i data-lucide="activity" style="color: var(--accent-blue);"></i> AI Node Health</span>
+                </div>
+                <div style="flex: 1; padding: 10px 0;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 15px; background: rgba(0,0,0,0.2); padding: 12px; border-radius: 12px;">
+                        <span><span class="status-indicator status-green"></span> YOLOv8 Vision Node</span>
+                        <strong style="color: var(--text-primary);">98.4% Uptime</strong>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 15px; background: rgba(0,0,0,0.2); padding: 12px; border-radius: 12px;">
+                        <span><span class="status-indicator status-green"></span> LSTM Predictor Core</span>
+                        <strong style="color: var(--text-primary);">Active / Online</strong>
+                    </div>
+                    <p style="color: var(--text-secondary); margin-top: 15px; font-size: 0.9rem;"><i data-lucide="info" style="width:14px; height:14px; vertical-align: middle;"></i> Phase 2 ANPR automatic challan cluster pending GPU resources</p>
+                </div>
+            </div>
+
+            <div class="bento-item bento-glass" style="grid-column: span 12; grid-row: span 1;">
+                <div class="bento-header">
+                    <span style="display: flex; align-items: center; gap: 8px;"><i data-lucide="terminal" style="color: var(--text-secondary);"></i> System Logs</span>
+                </div>
+                <div id="realtime-alerts" style="overflow-y: auto; flex: 1; font-family: monospace; color: var(--text-secondary); background: #000; padding: 15px; border-radius: 12px; border: 1px solid var(--border-subtle);">
+                    > Local log system initialized...<br>
+                    > Database sync nominal.<br>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="js/app.js"></script>
+    <script>lucide.createIcons();</script>
+</body>
+</html>

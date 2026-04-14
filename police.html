@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nashik STFMS - Police Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        if (sessionStorage.getItem('policeAuth') !== 'true') window.location.href = 'login.html?role=police';
+        function unauth() {
+            sessionStorage.removeItem('policeAuth');
+            sessionStorage.removeItem('currentUserName');
+            window.location.href='index.html'; 
+        }
+    </script>
+</head>
+<body class="dark-theme">
+    <div class="dashboard-layout fade-in">
+        <header class="topbar bento-glass">
+            <div style="display: flex; align-items: center; gap: 12px;">
+                <i data-lucide="shield-alert" style="color: var(--accent-red); width: 28px; height: 28px;"></i>
+                <h2 style="color: #fff; font-size: clamp(1.2rem, 3vw, 1.5rem); letter-spacing: -0.5px;">NMC Police Command Center</h2>
+            </div>
+            <div class="topbar-info">
+                <span id="user-display" style="color: var(--accent-red); font-weight: 600; background: rgba(239, 68, 68, 0.1); padding: 6px 12px; border-radius: 8px; border: 1px solid rgba(239, 68, 68, 0.2);">
+                    <script>document.write(sessionStorage.getItem('currentUserName') || 'POLICE')</script>
+                </span>
+                <span style="display: flex; align-items: center;"><span class="status-indicator status-green"></span> Secured Link</span>
+                <button onclick="unauth()" class="btn btn-outline" style="border-color: var(--accent-red); color: var(--accent-red); min-height: 48px;">
+                    <i data-lucide="log-out" style="width: 16px; height: 16px;"></i> Sign Out
+                </button>
+            </div>
+        </header>
+
+        <main class="bento-grid">
+            <div class="bento-item bento-glass" style="grid-column: span 6; grid-row: span 1;">
+                <div class="bento-header">
+                    <span style="display: flex; align-items: center; gap: 8px;"><i data-lucide="brain-circuit" style="color: var(--accent-purple);"></i> LSTM Phase Predictive Forecasting</span>
+                </div>
+                <div style="flex: 1; overflow-y: auto;">
+                    <div style="background: rgba(239, 68, 68, 0.1); padding: 12px; border-radius: 12px; margin-bottom: 10px; border: 1px solid rgba(239, 68, 68, 0.2);">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="color: #fff; font-weight: 600;">Dwarka Chowk Bottleneck</span>
+                            <span class="btn btn-danger" style="padding: 4px 8px; min-height: 28px; font-size: 0.8rem;">IN 15 MIN</span>
+                        </div>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 5px;">Model detects cascading delay from NH-3. Recommend deploying officers.</p>
+                    </div>
+                    <div style="background: rgba(245, 158, 11, 0.1); padding: 12px; border-radius: 12px; border: 1px solid rgba(245, 158, 11, 0.2);">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="color: #fff; font-weight: 600;">Mumbai Naka Slowdown</span>
+                            <span class="btn btn-outline" style="padding: 4px 8px; min-height: 28px; font-size: 0.8rem; color: var(--accent-yellow); border-color: var(--accent-yellow);">IN 30 MIN</span>
+                        </div>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 5px;">Probability: 78% due to evening peak volume.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bento-item bento-glass" style="grid-column: span 6; grid-row: span 1;">
+                <div class="bento-header">
+                    <span style="display: flex; align-items: center; gap: 8px;"><i data-lucide="file-check-2" style="color: var(--accent-blue);"></i> E-Challan Issuance System</span>
+                </div>
+                <div style="flex: 1; overflow-y: auto;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px; border-bottom: 1px solid var(--border-subtle); background: rgba(0,0,0,0.2); border-radius: 12px;">
+                        <div>
+                            <strong style="color: var(--accent-red);">MH15-EX-4120</strong><br>
+                            <small style="color: var(--text-secondary);">Sig-Jump • Bytco Chowk</small>
+                        </div>
+                        <div>
+                            <button class="btn btn-primary" style="padding: 8px 12px; min-height: 48px;" onclick="alert('E-Challan ₹1000 issued directly to MH15-EX-4120 database record.'); this.innerHTML='<i data-lucide=\'check\' style=\'width: 16px; height: 16px;\'></i> Issued'; lucide.createIcons();"><i data-lucide="send" style="width: 16px; height: 16px;"></i> Issue ₹1000</button>
+                        </div>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px; border-bottom: 1px solid var(--border-subtle); background: rgba(0,0,0,0.2); border-radius: 12px; margin-top: 5px;">
+                        <div>
+                            <strong style="color: var(--accent-red);">MH15-HG-9900</strong><br>
+                            <small style="color: var(--text-secondary);">No Helmet • College Rd</small>
+                        </div>
+                        <div>
+                            <button class="btn btn-primary" style="padding: 8px 12px; min-height: 48px;" onclick="alert('E-Challan ₹500 issued.'); this.innerHTML='<i data-lucide=\'check\' style=\'width: 16px; height: 16px;\'></i> Issued'; lucide.createIcons();"><i data-lucide="send" style="width: 16px; height: 16px;"></i> Issue ₹500</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bento-item bento-glass" style="grid-column: span 8; grid-row: span 2; padding: 0; min-height: 400px;">
+                <div class="bento-header" style="position: absolute; top: 1.5rem; left: 1.5rem; right: 1.5rem; z-index: 1000; background: rgba(20,22,30,0.8); backdrop-filter: blur(10px); padding: 12px 20px; border-radius: 12px; border: 1px solid var(--border-subtle); margin: 0;">
+                    <span style="display: flex; align-items: center; gap: 8px;"><i data-lucide="map" style="color: var(--accent-blue);"></i> Live Nashik Traffic Flow Maps</span>
+                </div>
+                <div id="map" style="height: 100%; width: 100%; border-radius: 20px; z-index: 1;"></div>
+            </div>
+
+            <div class="bento-item bento-glass" style="grid-column: span 4; grid-row: span 1;">
+                <div class="bento-header">
+                    <span style="display: flex; align-items: center; gap: 8px;"><i data-lucide="cctv" style="color: var(--accent-blue);"></i> CCTV Feeds Matrix</span>
+                </div>
+                <div class="cctv-grid" style="grid-template-columns: 1fr;">
+                    <div class="cctv-feed" style="min-height: 140px;" onclick="alert('Opening Dwarka Circle feed...')">Dwarka Circle AI Layer</div>
+                </div>
+            </div>
+
+            <div class="bento-item bento-glass" style="grid-column: span 12; grid-row: span 1; background: rgba(239,68,68,0.05); border-color: rgba(239,68,68,0.2);">
+                <div class="bento-header" style="margin-bottom: 0.5rem; border-bottom: none; color: var(--accent-red);">
+                    <span style="display: flex; align-items: center; gap: 8px;"><i data-lucide="alert-triangle"></i> Manual Signal Override Array</span>
+                </div>
+                <div style="display: flex; gap: 2rem; align-items: center; padding: 10px; flex-wrap: wrap;">
+                    <div>
+                        <p style="margin-bottom: 0.8rem; color: #fff; font-weight: 500;">Dwarka Circle Node</p>
+                        <button class="btn btn-success manual-override-btn" data-intersection="Dwarka Circle" data-state="green" style="margin-bottom: 5px;"><i data-lucide="siren" style="width: 16px;"></i> FORCE GREEN</button>
+                        <button class="btn btn-danger manual-override-btn" data-intersection="Dwarka Circle" data-state="red" style="margin-bottom: 5px;"><i data-lucide="octagon-pause" style="width: 16px;"></i> FORCE RED</button>
+                    </div>
+                    <div style="width: 1px; height: 50px; background: var(--border-subtle);"></div>
+                    <div id="realtime-alerts" style="flex:1; max-height: 60px; overflow-y:auto; color: var(--text-secondary); font-size: 0.85rem; padding: 5px; border-radius: 8px; background: rgba(0,0,0,0.3);">
+                        > Awaiting tactical command...
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="js/map.js"></script>
+    <script src="js/app.js"></script>
+    <script>lucide.createIcons();</script>
+</body>
+</html>

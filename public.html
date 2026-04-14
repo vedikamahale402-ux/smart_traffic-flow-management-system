@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nashik STFMS - Public Portal</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="dark-theme">
+    <div class="dashboard-layout fade-in">
+        <header class="topbar bento-glass">
+            <div style="display: flex; align-items: center; gap: 12px;">
+                <i data-lucide="building-2" style="color: var(--accent-green); width: 28px; height: 28px;"></i>
+                <h2 style="color: #fff;">Smart City Public Portal</h2>
+            </div>
+            <div class="topbar-info">
+                <span id="user-display" style="color: var(--accent-green); font-weight: 600; background: rgba(16, 185, 129, 0.1); padding: 6px 12px; border-radius: 8px; border: 1px solid rgba(16, 185, 129, 0.2);">
+                    PUBLIC ACCESS
+                </span>
+                <button onclick="window.location.href='index.html'" class="btn btn-outline" style="border-color: var(--accent-blue); color: var(--accent-blue); padding: 8px 16px;">
+                    <i data-lucide="home" style="width: 16px; height: 16px;"></i> Home
+                </button>
+            </div>
+        </header>
+
+        <main class="bento-grid">
+            <div class="bento-item bento-glass" style="grid-column: span 12; grid-row: span 1;">
+                <div class="bento-header">
+                    <span style="display: flex; align-items: center; gap: 8px;"><i data-lucide="bar-chart-2" style="color: var(--accent-blue);"></i> AI Real-Time Traffic Density Scores</span>
+                </div>
+                <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                    <div style="flex: 1; min-width: 200px; padding: 1rem; border-radius: 12px; background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.2);">
+                        <div style="font-size: 0.9rem; color: var(--text-secondary);">Mumbai Naka</div>
+                        <div style="font-size: 1.5rem; font-weight: 700; color: var(--accent-green);">Free Flow</div>
+                        <div style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 5px;">Density: 12% | 40km/h</div>
+                    </div>
+                    <div style="flex: 1; min-width: 200px; padding: 1rem; border-radius: 12px; background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.2);">
+                        <div style="font-size: 0.9rem; color: var(--text-secondary);">Dwarka Chowk</div>
+                        <div style="font-size: 1.5rem; font-weight: 700; color: var(--accent-red);">Heavy Jam</div>
+                        <div style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 5px;">Density: 89% | 5km/h</div>
+                    </div>
+                    <div style="flex: 1; min-width: 200px; padding: 1rem; border-radius: 12px; background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.2);">
+                        <div style="font-size: 0.9rem; color: var(--text-secondary);">CBS Road</div>
+                        <div style="font-size: 1.5rem; font-weight: 700; color: var(--accent-yellow);">Moderate</div>
+                        <div style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 5px;">Density: 55% | 20km/h</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bento-item bento-glass" style="grid-column: span 8; grid-row: span 2; padding: 0;">
+                <div class="bento-header" style="position: absolute; top: 1.5rem; left: 1.5rem; right: 1.5rem; z-index: 1000; background: rgba(20,22,30,0.8); backdrop-filter: blur(10px); padding: 12px 20px; border-radius: 12px; border: 1px solid var(--border-subtle); margin: 0;">
+                    <span style="display: flex; align-items: center; gap: 8px;"><i data-lucide="map-pin" style="color: var(--accent-green);"></i> Live Nashik Routes & Flow</span>
+                </div>
+                <div id="map" style="height: 100%; width: 100%; border-radius: 20px; z-index: 1;"></div>
+            </div>
+
+            <!-- Smart Route Planner -->
+            <div class="bento-item bento-glass" style="grid-column: span 4; grid-row: span 1;">
+                <div class="bento-header">
+                    <span style="display: flex; align-items: center; gap: 8px;"><i data-lucide="navigation" style="color: var(--accent-blue);"></i> Smart Route Planner</span>
+                </div>
+                <form id="route-form">
+                    <div class="form-group">
+                        <label>Source Node</label>
+                        <select id="route-source" class="form-control glass-input">
+                            <option value="Nashik Road">Nashik Road</option>
+                            <option value="Bytco Chowk">Bytco Chowk</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Destination Node</label>
+                        <select id="route-dest" class="form-control glass-input">
+                            <option value="CBS">CBS</option>
+                            <option value="Panchavati">Panchavati</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; min-height: 48px;"><i data-lucide="map" style="width: 16px; height: 16px;"></i> Calculate Route</button>
+                </form>
+                <div id="route-result" style="margin-top: 15px; font-size: 0.95rem; display: none; background: rgba(0,0,0,0.2); padding: 12px; border-radius: 10px;">
+                    <div style="display: flex; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 5px; margin-bottom: 5px;">
+                        <span>Ideal ETA:</span><span id="ideal-eta">15 mins</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between;">
+                        <span style="color: var(--accent-yellow);">Traffic ETA:</span><span id="traffic-eta" style="color: var(--accent-yellow);">28 mins</span>
+                    </div>
+                    <p id="route-alert" style="color: var(--accent-red); margin-top: 10px; font-size: 0.85rem;"><i data-lucide="alert-triangle" style="width:14px; height:14px;"></i> Routing via Kathe Galli to avoid Dwarka.</p>
+                </div>
+            </div>
+
+            <div class="bento-item bento-glass" style="grid-column: span 4; grid-row: span 1; background: rgba(245,158,11,0.05); border-color: rgba(245,158,11,0.2);">
+                <div class="bento-header" style="color: var(--accent-yellow); border-bottom-color: rgba(245,158,11,0.2);">
+                    <span style="display: flex; align-items: center; gap: 8px;"><i data-lucide="hard-hat"></i> Kumbh 2027 Tracker</span>
+                </div>
+                <div style="flex: 1; overflow-y: auto;">
+                    <div style="background: rgba(0,0,0,0.2); padding: 12px; border-radius: 10px; margin-bottom: 10px;">
+                        <p style="color: #fff; font-weight: 500;">Dwarka Underpass</p>
+                        <span style="color: var(--accent-yellow); font-size: 0.9rem;">Ongoing work (Avoid if possible)</span>
+                    </div>
+                    <div style="background: rgba(0,0,0,0.2); padding: 12px; border-radius: 10px;">
+                        <p style="color: #fff; font-weight: 500;">Tapovan Ring Road</p>
+                        <span style="color: var(--accent-green); font-size: 0.9rem;">Clear Flow</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- AI Chatbot Widget -->
+    <div class="chatbot-widget minimized" id="chatbot-widget">
+        <div class="chat-header" id="chat-header-toggle">
+            <span style="display: flex; align-items: center; gap: 8px;"><i data-lucide="bot" style="width: 18px; height: 18px;"></i> STFMS AI</span>
+            <i data-lucide="chevron-up" style="width: 18px; height: 18px;"></i>
+        </div>
+        <div class="chat-body" id="chat-body">
+            <div class="chat-msg bot">Hello! Ask me about Nashik traffic rules.</div>
+        </div>
+        <div class="chat-input" style="gap: 8px;">
+            <input type="text" id="chat-input-field" placeholder="Ask about helmet fines...">
+            <button id="send-btn" style="background: rgba(59, 130, 246, 0.1); border-radius: 8px; padding: 8px 12px;"><i data-lucide="send" style="width: 16px; height: 16px;"></i></button>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="js/map.js"></script>
+    <script src="js/app.js"></script>
+    <script> lucide.createIcons(); </script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nashik STFMS - Home</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="dark-theme">
+    <div class="landing-container">
+        <div class="hero-section">
+            <h1 class="text-gradient">Nashik Smart Traffic Flow Management</h1>
+            <p>Next-generation, AI-driven traffic command and control center configured for the Nashik Municipal Corporation.</p>
+        </div>
+
+        <main class="bento-grid" style="grid-template-columns: repeat(3, 1fr); height: auto; padding: 0;">
+            <!-- Public Card -->
+            <a href="public.html" class="bento-item bento-glass" style="text-decoration: none; color: inherit; grid-column: span 1;">
+                <div class="bento-header" style="border:none; margin:0; font-size: 1.5rem;">
+                    Public Portal
+                    <i data-lucide="map" style="color: var(--accent-green);"></i>
+                </div>
+                <p style="color: var(--text-secondary); margin-bottom: 2.5rem; margin-top: 1rem; font-size: 1.05rem;">
+                    Live traffic mapping, congestion predictions, and Kumbh 2027 tracker for citizens.
+                </p>
+                <div style="margin-top: auto;">
+                    <span class="btn btn-outline" style="width: 100%; border-color: rgba(16, 185, 129, 0.3); color: var(--accent-green);">Access Portal</span>
+                    <div style="text-align: center; margin-top: 12px; font-size: 0.85rem; color: var(--text-secondary);">No login required</div>
+                </div>
+            </a>
+
+            <!-- Police Card -->
+            <a href="login.html?role=police" class="bento-item bento-glass" style="text-decoration: none; color: inherit; grid-column: span 1;">
+                <div class="bento-header" style="border:none; margin:0; font-size: 1.5rem;">
+                    Police Hub
+                    <i data-lucide="shield-alert" style="color: var(--accent-red);"></i>
+                </div>
+                <p style="color: var(--text-secondary); margin-bottom: 2.5rem; margin-top: 1rem; font-size: 1.05rem;">
+                    Tactical dashboard for manual signal overrides, live CCTV, and AI anomaly alerts.
+                </p>
+                <div style="margin-top: auto;">
+                    <span class="btn btn-primary" style="width: 100%; background: linear-gradient(135deg, #ef4444, #b91c1c); box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);">Secure Access</span>
+                    <div style="text-align: center; margin-top: 12px; font-size: 0.85rem; color: var(--text-secondary);">Requires Authentication</div>
+                </div>
+            </a>
+
+            <!-- Admin Card -->
+            <a href="login.html?role=admin" class="bento-item bento-glass" style="text-decoration: none; color: inherit; grid-column: span 1;">
+                <div class="bento-header" style="border:none; margin:0; font-size: 1.5rem;">
+                    System Admin
+                    <i data-lucide="server" style="color: var(--accent-blue);"></i>
+                </div>
+                <p style="color: var(--text-secondary); margin-bottom: 2.5rem; margin-top: 1rem; font-size: 1.05rem;">
+                    Manage user roles, verify accounts, and monitor AI edge-node health endpoints.
+                </p>
+                <div style="margin-top: auto;">
+                    <span class="btn btn-primary" style="width: 100%;">Admin Login</span>
+                    <div style="text-align: center; margin-top: 12px; font-size: 0.85rem; color: var(--text-secondary);">Requires Authentication</div>
+                </div>
+            </a>
+        </main>
+    </div>
+    <script>lucide.createIcons();</script>
+</body>
+</html>
